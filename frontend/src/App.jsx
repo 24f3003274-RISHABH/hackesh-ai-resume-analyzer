@@ -25,10 +25,9 @@ function App() {
       setAnalysis(null);
 
       const res = await axios.post(
-        "http://localhost:5000/api/resumes/upload",
+        `${import.meta.env.VITE_API_URL}/api/resumes/upload`,
         formData
       );
-
       setAnalysis(res.data.resume.aiAnalysis);
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong");

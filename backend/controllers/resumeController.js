@@ -84,7 +84,7 @@ const uploadResume = async (req, res) => {
       resume,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Resume analysis error:", error.response?.data || error.message);
     res.status(500).json({
       message: "Resume analysis failed",
       error: error.message,

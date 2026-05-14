@@ -8,7 +8,21 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+];
+
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://hackesh-ai-resume-analyzer.vercel.app",
+    ],
+    methods: ["GET", "POST"],
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 app.use("/api/resumes", require("./routes/resumeRoutes"));
@@ -22,4 +36,3 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-console.log("Gemini Key Loaded:", process.env.GEMINI_API_KEY ? "YES" : "NO");
