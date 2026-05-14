@@ -1,19 +1,29 @@
-# hackesh-ai-resume-analyzer
+# Hackesh AI Resume Analyzer
 
-## AI Resume Analyzer
+![Project Preview](frontend/src/assets/hero.png)
 
-AI Resume Analyzer is a full-stack web application that lets users upload a PDF resume and receive an AI-powered analysis report. The app extracts text from the resume, sends it to Google Gemini, and returns structured feedback such as ATS score, strengths, weaknesses, missing skills, project suggestions, and more.
+## Overview
+
+Hackesh AI Resume Analyzer is a polished full-stack web application that uses AI to analyze PDF resumes and generate actionable feedback. It reads resume text, calls Google Gemini for analysis, and returns structured output including ATS score, strengths, weaknesses, missing skills, project suggestions, and recommended job roles.
+
+---
+
+## Live Demo
+
+- Frontend: https://hackesh-ai-resume-analyzer.vercel.app/
+- Backend API: https://hackesh-ai-resume-analyzer.onrender.com
+- GitHub repository: https://github.com/24f3003274-RISHABH/hackesh-ai-resume-analyzer
 
 ---
 
 ## Features
 
-- Upload PDF resumes for analysis
-- Extract resume text using `pdf-parse`
-- Analyze resume content with Google Gemini AI
-- Generate structured JSON feedback
-- Display analysis results in a polished React + Tailwind UI
-- Store analyzed resumes in MongoDB for history and review
+- Upload PDF resumes and parse resume text automatically
+- Generate AI-driven resume reports with Gemini
+- Display ATS score, summary, job roles, strengths, weaknesses, and improvement tips
+- Responsive modern UI built with React and Tailwind CSS
+- Backend persistence with MongoDB Atlas
+- File uploads handled securely using Multer
 
 ---
 
@@ -21,98 +31,90 @@ AI Resume Analyzer is a full-stack web application that lets users upload a PDF 
 
 - Frontend: React, Vite, Tailwind CSS
 - Backend: Node.js, Express
-- Database: MongoDB via Mongoose
+- Database: MongoDB Atlas via Mongoose
+- AI: Google Gemini generative language API
 - File parsing: pdf-parse
-- AI integration: Google Gemini generative language API
-- File upload: multer
+- Deployment: Vercel (frontend) and Render (backend)
 
 ---
 
-## Folder Structure
+## Repository Structure
 
-- `backend/` - Express API server, AI integration, database models
-- `frontend/` - React user interface with resume upload and result display
+- `backend/` - Express API server, resume controller, database connection, routes
+- `frontend/` - React app, UI assets, upload form, analysis display
 
 ---
 
-## Getting Started
+## Quick Start
 
 ### Prerequisites
 
 - Node.js 20+ / npm
-- MongoDB instance (local or Atlas)
-- Google Cloud API key with access to Gemini generative language
+- MongoDB Atlas connection string
+- Google Cloud API key with access to the Gemini generative language model
 
-### Environment Setup
+### Backend Setup
 
 1. Create a `.env` file inside `backend/`
-2. Add the following variables:
+2. Add the following values:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 GEMINI_API_KEY=your_google_gemini_api_key
 ```
 
-### Install Dependencies
-
-From the root project folder, install dependencies for both backend and frontend:
+3. Install dependencies and start the backend:
 
 ```bash
 cd backend
 npm install
-
-cd ../frontend
-npm install
-```
-
-### Run the Backend
-
-```bash
-cd backend
 npm run dev
 ```
 
-The backend starts on `http://localhost:5000` by default.
+The API runs on `http://localhost:5000` by default.
 
-### Run the Frontend
+### Frontend Setup
+
+1. Install dependencies and start the frontend:
 
 ```bash
 cd frontend
+npm install
 npm run dev
 ```
 
-Open the local Vite URL shown in the terminal to access the app.
+2. Open the local Vite URL shown in the terminal.
 
 ---
 
 ## API Endpoints
 
 - `POST /api/resumes/upload`
-  - Upload a PDF resume using `resume` as the form field name
-  - Returns AI analysis results and saved resume metadata
+  - Upload a PDF file using the `resume` field
+  - Returns analyzed resume data and saved record
 - `GET /api/resumes`
-  - Retrieve a list of analyzed resume entries
+  - Retrieve all stored resume analysis entries
 
 ---
 
-## Usage
+## How to Use
 
-1. Open the frontend app in your browser.
+1. Open the hosted app or run locally.
 2. Upload a PDF resume.
 3. Click **Analyze Resume**.
-4. Review the returned ATS score, summary, strengths, weaknesses, missing skills, project suggestions, and job role recommendations.
+4. Review the AI-generated career feedback.
 
 ---
 
 ## Notes
 
-- The app currently supports PDF resume uploads only.
-- AI analysis depends on the Google Gemini API key and may incur usage costs.
-- Remove temporary uploaded files after processing to prevent storage buildup.
+- Only PDF resume uploads are supported currently.
+- Gemini API usage requires a valid Google Cloud API key and may incur costs.
+- Temporary uploads are removed after processing to keep storage clean.
 
 ---
 
 ## License
 
-This project is released under the ISC License.
+This project is available under the ISC License.
 
