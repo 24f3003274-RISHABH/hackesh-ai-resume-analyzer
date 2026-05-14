@@ -7,18 +7,18 @@ const analyzeWithGemini = async (resumeText) => {
   const prompt = `
 You are an expert AI Resume Analyzer.
 
-Analyze this resume and return only JSON.
+Analyze this resume and return ONLY valid JSON.
 
-JSON format:
+Format:
 {
-  "atsScore": number,
+  "atsScore": 85,
   "summary": "short summary",
-  "strengths": ["point1", "point2"],
-  "weaknesses": ["point1", "point2"],
-  "missingSkills": ["skill1", "skill2"],
-  "projectSuggestions": ["suggestion1", "suggestion2"],
-  "improvedResumeTips": ["tip1", "tip2"],
-  "jobRoles": ["role1", "role2"]
+  "strengths": ["item1", "item2"],
+  "weaknesses": ["item1", "item2"],
+  "missingSkills": ["item1", "item2"],
+  "projectSuggestions": ["item1", "item2"],
+  "improvedResumeTips": ["item1", "item2"],
+  "jobRoles": ["item1", "item2"]
 }
 
 Resume:
@@ -26,23 +26,33 @@ ${resumeText}
 `;
 
   const response = await axios.post(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${process.env.GEMINI_API_KEY}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
     {
       contents: [
         {
-          parts: [{ text: prompt }],
+          parts: [
+            {
+              text: prompt,
+            },
+          ],
         },
       ],
+    },
+    {
+      headers: {
+        "Content-Type": "application/json",
+      },
     }
   );
 
-  const text =
-    response.data.candidates[0].content.parts[0].text
-      .replace(/```json/g, "")
-      .replace(/```/g, "")
-      .trim();
+  const rawText = response.data.candidates[0].content.parts[0].text;
 
-  return JSON.parse(text);
+  const cleanedText = rawText
+    .replace(/```json/g, "")
+    .replace(/```/g, "")
+    .trim();
+
+  return JSON.parse(cleanedText);
 };
 
 const uploadResume = async (req, res) => {
