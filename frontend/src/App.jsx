@@ -56,14 +56,13 @@ function App() {
       <div className="orb orb2"></div>
 
       <nav className="navbar">
-        <div className="logo">⚡ ResumeAI</div>
+        <div className="logo">⚡ Hackesh AI Resume Analyzer</div>
         <button className="nav-btn">AI Powered</button>
       </nav>
 
       <section className="hero">
         <div className="hero-left">
-          <p className="tag">AI Resume Analyzer</p>
-
+        <p className="tag">Hackesh AI Resume Analyzer</p>
           <h1>
             Analyze your resume with <span>Artificial Intelligence</span>
           </h1>
