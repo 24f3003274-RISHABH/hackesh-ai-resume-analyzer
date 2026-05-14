@@ -13,6 +13,7 @@ Hackesh AI Resume Analyzer is a polished full-stack web application that uses AI
 - Frontend: https://hackesh-ai-resume-analyzer.vercel.app/
 - Backend API: https://hackesh-ai-resume-analyzer.onrender.com
 - GitHub repository: https://github.com/24f3003274-RISHABH/hackesh-ai-resume-analyzer
+- YouTube demo: https://youtu.be/gED5RyGaMaQ
 
 ---
 
