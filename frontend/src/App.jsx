@@ -37,77 +37,115 @@ function App() {
     }
   };
 
+  const ListBox = ({ title, items, icon }) => (
+    <div className="info-card">
+      <h3>
+        <span>{icon}</span> {title}
+      </h3>
+      <ul>
+        {items?.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+
   return (
-    <div className="page">
-      <div className="card">
-        <h1>AI Resume Analyzer</h1>
-        <p>Upload your resume PDF and get ATS score, weaknesses, skills, and job role suggestions.</p>
+    <div className="app">
+      <div className="orb orb1"></div>
+      <div className="orb orb2"></div>
 
-        <form onSubmit={handleUpload}>
-          <input
-            type="file"
-            accept="application/pdf"
-            onChange={(e) => setResume(e.target.files[0])}
-          />
+      <nav className="navbar">
+        <div className="logo">⚡ ResumeAI</div>
+        <button className="nav-btn">AI Powered</button>
+      </nav>
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Analyzing..." : "Analyze Resume"}
-          </button>
-        </form>
+      <section className="hero">
+        <div className="hero-left">
+          <p className="tag">AI Resume Analyzer</p>
 
-        {error && <p className="error">{error}</p>}
+          <h1>
+            Analyze your resume with <span>Artificial Intelligence</span>
+          </h1>
 
-        {analysis && (
-          <div className="result">
-            <h2>ATS Score: {analysis.atsScore}/100</h2>
+          <p className="subtitle">
+            Upload your resume and instantly get ATS score, missing skills,
+            improvement tips, project suggestions and suitable job roles.
+          </p>
 
-            <h3>Summary</h3>
-            <p>{analysis.summary}</p>
+          <form className="upload-box" onSubmit={handleUpload}>
+            <label className="file-drop">
+              <input
+                type="file"
+                accept="application/pdf"
+                onChange={(e) => setResume(e.target.files[0])}
+              />
+              <div className="upload-icon">📄</div>
+              <h3>{resume ? resume.name : "Drop your resume PDF here"}</h3>
+              <p>Only PDF files are supported</p>
+            </label>
 
-            <h3>Strengths</h3>
-            <ul>
-              {analysis.strengths?.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
+            <button className="analyze-btn" type="submit" disabled={loading}>
+              {loading ? "Analyzing with AI..." : "Analyze Resume"}
+            </button>
+          </form>
 
-            <h3>Weaknesses</h3>
-            <ul>
-              {analysis.weaknesses?.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
+          {error && <p className="error">{error}</p>}
+        </div>
 
-            <h3>Missing Skills</h3>
-            <ul>
-              {analysis.missingSkills?.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
-
-            <h3>Project Suggestions</h3>
-            <ul>
-              {analysis.projectSuggestions?.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
-
-            <h3>Improvement Tips</h3>
-            <ul>
-              {analysis.improvedResumeTips?.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
-
-            <h3>Suitable Job Roles</h3>
-            <ul>
-              {analysis.jobRoles?.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
+        <div className="hero-right">
+          <div className="floating-card">
+            <p>ATS Score</p>
+            <h2>{analysis ? analysis.atsScore : "--"}/100</h2>
+            <div className="score-bar">
+              <div
+                style={{ width: analysis ? `${analysis.atsScore}%` : "20%" }}
+              ></div>
+            </div>
           </div>
-        )}
-      </div>
+
+          <div className="mini-grid">
+            <div>🚀 Fast Analysis</div>
+            <div>🎯 Job Match</div>
+            <div>🧠 AI Tips</div>
+            <div>📊 ATS Report</div>
+          </div>
+        </div>
+      </section>
+
+      {analysis && (
+        <section className="result-section">
+          <div className="summary-card">
+            <h2>AI Summary</h2>
+            <p>{analysis.summary}</p>
+          </div>
+
+          <div className="result-grid">
+            <ListBox title="Strengths" items={analysis.strengths} icon="✅" />
+            <ListBox title="Weaknesses" items={analysis.weaknesses} icon="⚠️" />
+            <ListBox
+              title="Missing Skills"
+              items={analysis.missingSkills}
+              icon="🧩"
+            />
+            <ListBox
+              title="Project Suggestions"
+              items={analysis.projectSuggestions}
+              icon="💡"
+            />
+            <ListBox
+              title="Improvement Tips"
+              items={analysis.improvedResumeTips}
+              icon="🛠️"
+            />
+            <ListBox
+              title="Suitable Job Roles"
+              items={analysis.jobRoles}
+              icon="💼"
+            />
+          </div>
+        </section>
+      )}
     </div>
   );
 }
